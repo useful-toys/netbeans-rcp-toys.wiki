@@ -13,6 +13,9 @@ Both alternatives don't allows users to change logger level by themselves.
 
 ### Configuration through layer.xml
 
+Add a string value property for each logger. The attribute name matches the logger name. The attribute string value matches one of the values of [Level](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html)
+
+Example:
 ```
 <filesystem>
     <folder name="Logger">
@@ -23,4 +26,6 @@ Both alternatives don't allows users to change logger level by themselves.
     </folder>
 </filesystem>
 ```
+
+### Configuration on local user directory
 
