@@ -41,6 +41,7 @@ The logger levels may be overridden in the local application configuration direc
 This directory is typically found at: 
 During debug sessions, this directory is `Application\build\testuserdir\config`.
 This directory should contain a `.nbattrs` file with properties that override the default logger level configuration.
+If the file does not exist, it will be created automatically for convenience on the first execution.
 
 Configuration is quite similar to the `layer.xml` file. Each logger is configured as an attribute of the Logger file object. The attribute name matches the logger name. The attribute value must be one of accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
 OFF, SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST, ALL.
@@ -66,6 +67,7 @@ Example:
 The logger levels also may be overridden in a logger.property file within the local application configuration directory.
 This logger.properties file is typically found at: 
 During debug sessions, this file is `Application\build\testuserdir\config\Logger\logger.properties`.
+If the file does not exist, it will be created automatically for convenience on the first execution.
 
 Example:
 ```
