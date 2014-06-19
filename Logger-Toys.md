@@ -29,3 +29,14 @@ Example:
 
 ### Configuration on local user directory
 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE attributes PUBLIC "-//NetBeans//DTD DefaultAttributes 1.0//EN" "http://www.netbeans.org/dtds/attributes-1_0.dtd">
+<attributes version="1.0">
+    <fileobject name="Level">
+        <attr name="a" stringvalue="c"/>
+        <attr name="b" intvalue="2"/>
+        <attr name="c" boolvalue="true"/>
+    </fileobject>
+</attributes>
+```
