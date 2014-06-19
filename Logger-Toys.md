@@ -73,3 +73,15 @@ Example:
 ```
 name.of.the.Logger=info
 ```
+
+# Logger-SLF4J-Libs
+
+Netbeans relies only on standard Java infrastructure, which includes the cumbersome Java logging API. The SLF4J logging API has proven to provide simpler and more effective logging pattern.
+
+## How it works
+
+The Logger-SLF4J-Libs module wraps the well known SLF4J logging API.
+
+## How to use
+
+Add the Logger-Toys suite to your application and ensure that the Logger-SLF4J-Libs module is enabled. Your modules are required do depend on Logger-SLF4J-Libs.
