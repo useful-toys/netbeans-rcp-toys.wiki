@@ -1,3 +1,6 @@
+* auto-gen TOC:
+{:toc}
+
 # Logger Configuration
 
 Turning logger on/off in Netbeans RCP applications is very cumbersome, as the Netbeans Platform fails to provide mechanisms for easy logger level configuration.
