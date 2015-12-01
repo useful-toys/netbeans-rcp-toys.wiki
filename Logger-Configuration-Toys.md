@@ -1,5 +1,3 @@
-# Logger Configuration
-
 Turning logger on/off in Netbeans RCP applications is very cumbersome, as the Netbeans Platform lacks a mechanism for easy logger level configuration.
 
 As described in the article [Logging in NetBeans](http://bits.netbeans.org/dev/javadoc/org-openide-util/org/openide/util/doc-files/logging.html), one may use:
