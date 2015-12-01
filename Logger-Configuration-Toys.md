@@ -88,10 +88,13 @@ This files is not as simple as the `logger.properties` file and silently ignores
 
 ## How to debug logger configuration
 
-The Useful-Toys _Platform_ module prints following INFO log messages on the root logger at startup. It conveniently informs which configuration files are been used.
+The Useful-Toys _Platform_ module prints following INFO log messages on the root logger at startup. It conveniently informs which configuration files are been used and which level was applied to each logger.
 ```
 INFO: Logger configuration: set all handlers to level ALL.
-INFO: Logger configuration: load layer.xml file object nbfs://nbhost/SystemFileSystem/Logger at C:\Users\Daniel\git\netbeans-rcp-toys\Platform-Examples\Logger-Configuration-Properties\build\testuserdir\config\Logger
-INFO: Logger configuration: load logger.properties file nbfs://nbhost/SystemFileSystem/logger.properties at C:\Users\Daniel\git\netbeans-rcp-toys\Platform-Examples\Logger-Configuration-Properties\build\testuserdir\config\logger.properties
+INFO: Logger configuration: load layer.xml file object nbfs://nbhost/SystemFileSystem/Logger at C:\Users\...\config\Logger
+INFO: Logger configuration: load logger.properties file nbfs://nbhost/SystemFileSystem/logger.properties at C:\Users\...\config\logger.properties
 INFO: Logger configuration: reinitialize LogManager.
+INFO: Logger configuration: =INFO
+INFO: Logger configuration: org.netbeans.log.startup=OFF
+INFO: Logger configuration: org.usefultoys.netbeansrcp.platform.logger.example=INFO
 ```
