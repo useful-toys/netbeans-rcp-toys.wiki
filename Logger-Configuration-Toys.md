@@ -11,7 +11,7 @@ The second alternative requires recompiling the application, which is absolutely
 
 ## How it works
 
-The Useful-Toys _Platform_ module overrides the default logger configuration with properties loaded from two possible sources: the layer.xml and the logger.properties file within the user configuration directory.
+The Useful-Toys _Platform_ module overrides the default logger configuration with properties loaded from more convenient sources: the layer.xml and the logger.properties file within the user configuration directory.
 
 ## How to use
 
@@ -23,14 +23,12 @@ Add the Useful-Toys Suite to your application. Ensure that the _Platform_ module
 
 Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. 
 
-**Configuration through layer.xml**
+** Configuration through layer.xml **
 
-Each logger level is configured as an attribute of the `Logger` file object. The attribute name matches the logger name. The attribute value must be one of accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
+The layer.xml file is a convenient repository for runtime configuration. Read more at [Netbeans FAQ](http://wiki.netbeans.org/DevFaqModulesLayerFile).
+
+Each logger is configured as an attribute of the `Logger` file object. The attribute name matches the logger name. The attribute value must be one of those accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
 `OFF`, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`.
-Values from LOG4J and SLF4J  are also accepted: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
-However, they are translated to Java logger levels as described at [JDK14LoggerAdapter](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html) from SJF4J.
-
-The logger configuration within `layer.xml` overrides previous configuration from command line.
 
 Example:
 ```
@@ -41,6 +39,12 @@ Example:
     </folder>
 </filesystem>
 ```
+
+For convenience, values from LOG4J and SLF4J are accepted, too: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
+They are translated to native logger levels as described at [JDK14LoggerAdapter from SJF4J](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html).
+
+The logger configuration within `layer.xml` overrides previous configuration from command line.
+It is recommended for each module to provider default logger levels as layer.xml configuraiton.
 
 ** Configuration through logger.properties file**
 
