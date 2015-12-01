@@ -7,8 +7,9 @@ As described in the article [Logging in NetBeans](http://bits.netbeans.org/dev/j
 * One command line argument for each logger as `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. 
 * Programmatic configuration of each logger as `System.setProperty("name.of.the.Logger.level", "100");`
 
-The first alternative joining all logger configuration into a single line, mixed with other unrelated configuration. It does not favor readability and organization. Further, numeric values are less intuitive than their respective known Level constants.
-The second alternative requires recompiling the application, which is absolute out of question for an already deployed application. 
+The first alternative requires joining all logger configuration into a big single line, mixed with other unrelated configuration. It does not favor readability and organization. Further, numeric values are less intuitive than their respective known Level constants.
+
+The second alternative requires recompiling the application , which is absolutely out of question for an already deployed application. 
 
 ## How it works
 
