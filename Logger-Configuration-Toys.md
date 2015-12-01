@@ -19,11 +19,11 @@ Add the Useful-Toys Suite to your application. Ensure that the _Platform_ module
 
 ## How to configure
 
-** Configuration at command line **
+#### Configuration at command line
 
 Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. This is not recommended anymore.
 
-** Configuration through layer.xml **
+####  Configuration through layer.xml
 
 The layer.xml file is a convenient repository for runtime configuration. Read more at [Netbeans FAQ](http://wiki.netbeans.org/DevFaqModulesLayerFile).
 
@@ -43,12 +43,11 @@ Example:
 For convenience, values from LOG4J and SLF4J are accepted, too: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
 They are translated to native logger levels as described at [JDK14LoggerAdapter from SJF4J](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html).
 
-The logger configuration within `layer.xml` overrides previous configuration from command line.
-It is recommended for each module to provider default logger levels as layer.xml configuraiton.
+The logger configuration within `layer.xml` overrides previous configuration from command line. It is recommended for each module to provide a layer.xml with default configuration for it's own loggers. This configuration is build into the application, but may be overridden by means described below.
 
-** Configuration through logger.properties file**
+#### Configuration through .attrs file
 
-The logger levels may be overridden in the local application configuration directory.
+The immutable layer.xml configuration be overridden in the local application configuration directory.
 This directory is typically found at: 
 During debug sessions, this directory is `Application\build\testuserdir\config`.
 This directory should contain a `.nbattrs` file with properties that override the default logger level configuration.
