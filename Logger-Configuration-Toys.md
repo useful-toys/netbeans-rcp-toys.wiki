@@ -2,7 +2,7 @@ Turning logger on/off in Netbeans RCP applications is very cumbersome, as the Ne
 
 As described in the article [Logging in NetBeans](http://bits.netbeans.org/dev/javadoc/org-openide-util/org/openide/util/doc-files/logging.html), one may use:
 
-* One command line argument for each logger as `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. 
+* One command line argument for each logger as `-J-Dname.of.the.Logger.level=100` for _default_options_ property within the `/etc/branding.conf` file of your application. 
 * Programmatic configuration of each logger as `System.setProperty("name.of.the.Logger.level", "100");`
 
 The first alternative requires joining all logger configuration into a big single line, mixed with other unrelated configuration. It does not favor readability and organization. Further, numeric values are less intuitive than their respective known Level constants.
@@ -18,6 +18,26 @@ The Useful-Toys _Platform_ module overrides the default logger configuration wit
 Add the Useful-Toys Suite to your application. Ensure that the _Platform_ module is enabled.
 
 ## How to configure
+
+#### Configuration through logger.properties file
+
+The most convenient approach is the logger `logger.properties` file within the user configuration directory. This approach takes precedence over all other alternatives described on this page.
+
+Each logger is configured as a property key/value pair:
+```
+name.of.the.logger=info
+name.of.the.otherlogger=debug
+```
+
+The property name matches the logger name. The value is one of [Level](http://docs.oracle.com/javase/8/docs/api/java/util/logging/Level.html): `OFF`, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`. LOG4J and SLF4J values are accepted, too: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
+
+The `.level` suffix is also accepted as used by [LogManager](https://docs.oracle.com/javase/8/docs/api/java/util/logging/LogManager.html):
+```
+name.of.the.logger.level=info
+name.of.the.otherlogger.level=debug
+```
+
+For your convenience, if the file does not exist, it will be created automatically. After installing your RCP application, this file is typically found at `C:\Users\UserName\AppData\Roaming\branding\config\logger.properties`. During debug sessions, this file is typically found at `application-source\build\testuserdir\config\logger.properties`. Note that the user configuration directory may have been overridden by the `--userdir` command line option or by the `default_userdir` property within the `/etc/branding.conf` file of your application. 
 
 #### Configuration at command line
 
@@ -40,7 +60,7 @@ Example:
 </filesystem>
 ```
 
-For convenience, values from LOG4J and SLF4J are accepted, too: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
+For convenience, values from .
 They are translated to native logger levels as described at [JDK14LoggerAdapter from SJF4J](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html).
 
 The logger configuration within `layer.xml` overrides previous configuration from command line. It is recommended for each module to provide a layer.xml with default configuration for it's own loggers. This configuration is build into the application, but may be overridden by means described below.
@@ -72,26 +92,3 @@ Example:
     </fileobject>
 </attributes>
 ```
-### Configuration through property file
-
-The logger levels also may be overridden in a logger.property file within the local application configuration directory.
-This logger.properties file is typically found at: 
-During debug sessions, this file is `Application\build\testuserdir\config\Logger\logger.properties`.
-If the file does not exist, it will be created automatically for convenience on the first execution.
-
-Example:
-```
-name.of.the.Logger=info
-```
-
-# Logger-SLF4J-Libs
-
-Netbeans relies only on standard Java infrastructure, which includes the cumbersome Java logging API. The SLF4J logging API has proven to provide simpler and more effective logging pattern.
-
-## How it works
-
-The Logger-SLF4J-Libs module wraps the well known SLF4J logging API.
-
-## How to use
-
-Add the Logger-Toys suite to your application and ensure that the Logger-SLF4J-Libs module is enabled. Your modules are required do depend on Logger-SLF4J-Libs.
