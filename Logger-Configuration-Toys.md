@@ -21,7 +21,7 @@ Add the Useful-Toys Suite to your application. Ensure that the _Platform_ module
 
 ** Configuration at command line **
 
-Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. 
+Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. This is not recommended anymore.
 
 ** Configuration through layer.xml **
 
