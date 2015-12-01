@@ -64,20 +64,11 @@ Example from a module `layer.xml` file:
 The logger configuration within `layer.xml` overrides previous configuration from command line. It is recommended for each module to provide a layer.xml with default configuration for it's own loggers. This configuration is build statically and immutably into the application, but may be overridden by following approaches:
 * `logger.properties` file (described above).
 * External layer.xml files (see ArgumentUrlLayer and SystemPropertyUrlLayer)
-* ugly .attrs file
+* ugly `.attrs` file (not recommended)
 
-Netbeans Platform writes file object changes into a .attrs file within the user configuration directory. You may edit this file by hand and 
+Netbeans Platform natively stores changes to the immutable layer.xml into the `.attrs` file, found within the user configuration directory. 
 
-The immutable layer.xml configuration be overridden in the local application configuration directory.
-This directory is typically found at: 
-During debug sessions, this directory is `Application\build\testuserdir\config`.
-This directory should contain a `.nbattrs` file with properties that override the default logger level configuration.
-If the file does not exist, it will be created automatically for convenience on the first execution.
-
-Configuration is quite similar to the `layer.xml` file. Each logger is configured as an attribute of the Logger file object. The attribute name matches the logger name. The attribute value must be one of accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
-OFF, SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST, ALL.
-
-Example:
+Example of `.attrs` file:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE attributes PUBLIC "-//NetBeans//DTD DefaultAttributes 1.0//EN" "http://www.netbeans.org/dtds/attributes-1_0.dtd">
@@ -92,4 +83,15 @@ Example:
         ...
     </fileobject>
 </attributes>
+```
+This files is not as simple as the `logger.properties` file and silently ignores loggers names that were not previously configured within the layer.xml. This behavior is very confusing and error prone, therefore, `.attrs` is not recommended.
+
+## How to debug logger configuration
+
+The Useful-Toys _Platform_ module prints following INFO log messages on the root logger at startup. It conveniently informs which configuration files are been used.
+```
+INFO: Logger configuration: set all handlers to level ALL.
+INFO: Logger configuration: load layer.xml file object nbfs://nbhost/SystemFileSystem/Logger at C:\Users\Daniel\git\netbeans-rcp-toys\Platform-Examples\Logger-Configuration-Properties\build\testuserdir\config\Logger
+INFO: Logger configuration: load logger.properties file nbfs://nbhost/SystemFileSystem/logger.properties at C:\Users\Daniel\git\netbeans-rcp-toys\Platform-Examples\Logger-Configuration-Properties\build\testuserdir\config\logger.properties
+INFO: Logger configuration: reinitialize LogManager.
 ```
