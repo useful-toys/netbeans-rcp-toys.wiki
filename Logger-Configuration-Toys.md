@@ -47,25 +47,26 @@ Netbeans RCP original logger configuration at command line still works. For each
 
 The layer.xml file is a convenient repository for runtime configuration. Read more at [Netbeans FAQ](http://wiki.netbeans.org/DevFaqModulesLayerFile).
 
-Each logger is configured as an attribute of the `Logger` file object. The attribute name matches the logger name. The attribute value must be one of those accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
-`OFF`, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`.
+Each logger is configured as an attribute of the `Logger` file object. The value is one of [Level](http://docs.oracle.com/javase/8/docs/api/java/util/logging/Level.html): `OFF`, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`. LOG4J and SLF4J values are accepted, too: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
 
-Example:
+Example from a module `layer.xml` file:
 ```
 <filesystem>
+    ...
     <folder name="Logger">
         <attr name="name.of.the.Logger" stringvalue="fine" />
         ...
     </folder>
+    ...
 </filesystem>
 ```
 
-For convenience, values from .
-They are translated to native logger levels as described at [JDK14LoggerAdapter from SJF4J](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html).
+The logger configuration within `layer.xml` overrides previous configuration from command line. It is recommended for each module to provide a layer.xml with default configuration for it's own loggers. This configuration is build statically and immutably into the application, but may be overridden by following approaches:
+* `logger.properties` file (described above).
+* External layer.xml files (see ArgumentUrlLayer and SystemPropertyUrlLayer)
+* ugly .attrs file
 
-The logger configuration within `layer.xml` overrides previous configuration from command line. It is recommended for each module to provide a layer.xml with default configuration for it's own loggers. This configuration is build into the application, but may be overridden by means described below.
-
-#### Configuration through .attrs file
+Netbeans Platform writes file object changes into a .attrs file within the user configuration directory. You may edit this file by hand and 
 
 The immutable layer.xml configuration be overridden in the local application configuration directory.
 This directory is typically found at: 
