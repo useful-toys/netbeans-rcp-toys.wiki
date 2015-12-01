@@ -41,7 +41,7 @@ For your convenience, if the file does not exist, it will be created automatical
 
 #### Configuration at command line
 
-Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. This is not recommended anymore.
+Netbeans RCP original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` to command line or to `default_options` property within the `/etc/branding.conf` file of your application. This is not recommended anymore.
 
 ####  Configuration through layer.xml
 
