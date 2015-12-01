@@ -9,22 +9,30 @@ As described in the article [Logging in NetBeans](http://bits.netbeans.org/dev/j
 
 The first alternative requires joining all logger configuration into a big single line, mixed with other unrelated configuration. It does not favor readability and organization. Further, numeric values are less intuitive than their respective known Level constants.
 
-The second alternative requires recompiling the application , which is absolutely out of question for an already deployed application. 
+The second alternative requires recompiling the application, which is absolutely out of question for an already deployed application. 
 
 ## How it works
 
-The Logger-Configuration module provides an installer that reads logger configuration from other sources: layer.xml, netbeans preferences and property files from user configuration directory.
+The Useful-Toys _Platform_ module overrides the default logger configuration with properties loaded from two possible sources: the layer.xml and the logger.properties file within the user configuration directory.
 
 ## How to use
 
-Add the Logger-Toys suite to your application and ensure that the Logger-Configuration module is enabled. Your modules are not required do depend explicitly on Logger-Configuration.
+Add the Useful-Toys Suite to your application. Ensure that the _Platform_ module is enabled.
 
-### Configuration through module layer.xml
+## How to configure
 
-Modules may provide default logger level configuration on their layer.xml file. 
+** Configuration at command line **
+
+Netbeans original logger configuration at command line still works. For each logger, add `-J-Dname.of.the.Logger.level=100` within the /etc/netbeans.conf properties file of your application. 
+
+**Configuration through layer.xml**
 
 Each logger level is configured as an attribute of the `Logger` file object. The attribute name matches the logger name. The attribute value must be one of accepted by the [Level.parse(String)](http://docs.oracle.com/javase/7/docs/api/java/util/logging/Level.html#parse%28java.lang.String%29) method:
 `OFF`, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`.
+Values from LOG4J and SLF4J  are also accepted: `DEBUG`, `ERROR`, `FATAL`, `TRACE`, `WARN`.
+However, they are translated to Java logger levels as described at [JDK14LoggerAdapter](http://www.slf4j.org/api/org/slf4j/impl/JDK14LoggerAdapter.html) from SJF4J.
+
+The logger configuration within `layer.xml` overrides previous configuration from command line.
 
 Example:
 ```
@@ -36,7 +44,7 @@ Example:
 </filesystem>
 ```
 
-### Configuration on local user directory
+** Configuration through logger.properties file**
 
 The logger levels may be overridden in the local application configuration directory.
 This directory is typically found at: 
